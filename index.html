@@ -1,0 +1,906 @@
++
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mapping Hope | GE Advocacy</title>
+
+    <style>
+        /* =========================
+           GENERAL STYLING
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background: #f4f7f6;
+            color: #263b37;
+            line-height: 1.7;
+        }
+
+        :root {
+            --dark-green: #063b35;
+            --green: #087e69;
+            --light-green: #e9f3ef;
+            --gold: #f5d76e;
+            --gray: #63736e;
+            --white: #ffffff;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            background: var(--dark-green);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        /* =========================
+           HOME SECTION
+        ========================= */
+
+        header {
+            background: linear-gradient(
+                135deg,
+                #063b35,
+                #087e69
+            );
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .tagline {
+            color: #a9e6d5;
+            letter-spacing: 3px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 65px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.9;
+            font-size: 16px;
+            color: #e0f2ed;
+        }
+
+        .bottom-line {
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin: 30px auto;
+            border-radius: 5px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark-green);
+            padding: 13px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================= */
+
+        section {
+            padding: 85px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark-green);
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 45px;
+            color: var(--gray);
+        }
+
+        /* =========================
+           ABOUT SECTION
+        ========================= */
+
+        .about {
+            background: white;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .about-label {
+            color: var(--green);
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .about-text h2 {
+            color: var(--dark-green);
+            font-size: 38px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            text-align: justify;
+            margin-bottom: 16px;
+        }
+
+        .about-cards {
+            flex: 1;
+            min-width: 280px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .about-card {
+            background: var(--light-green);
+            padding: 25px 18px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .about-card h3 {
+            color: var(--green);
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .about-card p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* =========================
+           MISSION AND VISION
+        ========================= */
+
+        .mission-vision {
+            background: var(--light-green);
+        }
+
+        .mv-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 14px;
+            flex: 1;
+            min-width: 270px;
+            max-width: 480px;
+            border-top: 5px solid var(--green);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .mv-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .mv-card h3 {
+            color: var(--green);
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .mv-card p {
+            color: var(--gray);
+            text-align: justify;
+        }
+
+        /* =========================
+           INITIATIVES
+        ========================= */
+
+        .initiatives {
+            background: white;
+        }
+
+        .initiative-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .initiative-card {
+            background: #f4f8f6;
+            padding: 30px 22px;
+            border-radius: 12px;
+            text-align: center;
+            border-bottom: 4px solid var(--green);
+            transition: 0.3s;
+        }
+
+        .initiative-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .initiative-card h3 {
+            color: var(--green);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .initiative-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* =========================
+           WHY IT MATTERS
+        ========================= */
+
+        .why {
+            background: var(--dark-green);
+            color: white;
+            text-align: center;
+        }
+
+        .why .section-title {
+            color: white;
+        }
+
+        .why .section-subtitle {
+            color: #c5ded5;
+        }
+
+        .why-content {
+            max-width: 850px;
+            margin: auto;
+            color: #e0f2ed;
+            line-height: 2;
+            text-align: justify;
+        }
+
+        /* =========================
+           GET INVOLVED
+        ========================= */
+
+        .cta {
+            background: var(--light-green);
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: var(--dark-green);
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 750px;
+            margin: 0 auto 25px;
+            color: var(--gray);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #042d29;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer h3 {
+            color: var(--gold);
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #c5d8d1;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .footer-line {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        /* =========================
+           ANIMATIONS
+        ========================= */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header h1,
+        header .subtitle,
+        header .description {
+            animation: fadeUp 1s ease;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .initiative-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            nav ul li a {
+                font-size: 12px;
+            }
+
+            header {
+                padding: 85px 20px;
+            }
+
+            header h1 {
+                font-size: 40px;
+            }
+
+            .subtitle {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 60px 7%;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            .about-text h2 {
+                font-size: 30px;
+            }
+
+            .about-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .initiative-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cta h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .about-cards {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav>
+
+        <div class="logo">
+            MAPPING <span>HOPE.</span>
+        </div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#mission">Mission & Vision</a></li>
+            <li><a href="#initiatives">Initiatives</a></li>
+            <li><a href="#why">Why It Matters</a></li>
+            <li><a href="#contact">Get Involved</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- =========================
+         HOME SECTION
+    ========================= -->
+
+    <header id="home">
+
+        <p class="tagline">
+            Geodetic Engineering Advocacy
+        </p>
+
+        <h1>
+            MAPPING <span class="highlight">HOPE</span>
+        </h1>
+
+        <p class="subtitle">
+            Empowering Communities Through Geospatial Technology
+        </p>
+
+        <p class="description">
+            We believe that every location tells a story
+            and every map creates an opportunity. Through
+            surveying, GIS, and geospatial innovation, we aim
+            to build safer, more prepared, and more sustainable
+            communities.
+        </p>
+
+        <div class="bottom-line"></div>
+
+        <a href="#about" class="button">
+            Discover Our Advocacy
+        </a>
+
+    </header>
+
+
+    <!-- =========================
+         ABOUT SECTION
+    ========================= -->
+
+    <section class="about" id="about">
+
+        <div class="about-container">
+
+            <div class="about-text">
+
+                <p class="about-label">
+                    GET TO KNOW US
+                </p>
+
+                <h2>
+                    About <span style="color:#087e69;">
+                    Mapping Hope</span>
+                </h2>
+
+                <p>
+                    Mapping Hope is a Geodetic Engineering advocacy
+                    initiative dedicated to empowering communities
+                    through the use of surveying, Geographic
+                    Information Systems (GIS), and geospatial
+                    technology.
+                </p>
+
+                <p>
+                    We recognize that accurate geographical
+                    information plays an essential role in
+                    understanding community conditions,
+                    identifying environmental risks, and
+                    supporting informed decision-making.
+                </p>
+
+                <p>
+                    Through mapping and spatial analysis, we aim
+                    to transform technical knowledge into practical
+                    solutions that benefit society. Our advocacy
+                    promotes disaster preparedness, environmental
+                    protection, community development, and land
+                    awareness.
+                </p>
+
+            </div>
+
+
+            <div class="about-cards">
+
+                <div class="about-card">
+                    <div class="icon">🗺️</div>
+                    <h3>Geospatial Technology</h3>
+                    <p>
+                        Using GIS and mapping tools to understand
+                        geographical conditions.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="icon">🌊</div>
+                    <h3>Disaster Awareness</h3>
+                    <p>
+                        Identifying vulnerable areas and promoting
+                        community preparedness.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="icon">🌱</div>
+                    <h3>Environmental Care</h3>
+                    <p>
+                        Supporting environmental protection and
+                        sustainable land management.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="icon">🤝</div>
+                    <h3>Community Development</h3>
+                    <p>
+                        Making spatial information useful and
+                        accessible to local communities.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MISSION AND VISION
+    ========================= -->
+
+    <section class="mission-vision" id="mission">
+
+        <h2 class="section-title">
+            OUR PURPOSE
+        </h2>
+
+        <p class="section-subtitle">
+            A commitment to building communities through
+            knowledge, technology, and service.
+        </p>
+
+        <div class="mv-container">
+
+            <div class="mv-card">
+
+                <h3>OUR MISSION</h3>
+
+                <p>
+                    To utilize Geodetic Engineering, surveying,
+                    and geospatial technologies in promoting
+                    community awareness, disaster preparedness,
+                    environmental protection, and responsible
+                    land management. We aim to make spatial
+                    information more accessible and useful
+                    to communities in need.
+                </p>
+
+            </div>
+
+
+            <div class="mv-card">
+
+                <h3>OUR VISION</h3>
+
+                <p>
+                    To create a future where every community
+                    is informed, prepared, and empowered through
+                    accurate geospatial information, contributing
+                    to safer settlements, sustainable development,
+                    and a more resilient society.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         OUR INITIATIVES
+    ========================= -->
+
+    <section class="initiatives" id="initiatives">
+
+        <h2 class="section-title">
+            OUR INITIATIVES
+        </h2>
+
+        <p class="section-subtitle">
+            Turning our advocacy into practical solutions
+            and meaningful community involvement.
+        </p>
+
+        <div class="initiative-container">
+
+            <div class="initiative-card">
+
+                <div class="icon">🗺️</div>
+
+                <h3>Community Mapping</h3>
+
+                <p>
+                    Mapping community facilities, road networks,
+                    vulnerable locations, and essential resources
+                    to support better local planning.
+                </p>
+
+            </div>
+
+
+            <div class="initiative-card">
+
+                <div class="icon">🌊</div>
+
+                <h3>Disaster Risk Mapping</h3>
+
+                <p>
+                    Identifying flood-prone areas and other
+                    environmental hazards to promote disaster
+                    awareness and preparedness.
+                </p>
+
+            </div>
+
+
+            <div class="initiative-card">
+
+                <div class="icon">🌱</div>
+
+                <h3>Environmental Mapping</h3>
+
+                <p>
+                    Promoting environmental protection through
+                    land-use monitoring, resource mapping,
+                    and sustainable development initiatives.
+                </p>
+
+            </div>
+
+
+            <div class="initiative-card">
+
+                <div class="icon">📍</div>
+
+                <h3>Land Awareness</h3>
+
+                <p>
+                    Educating communities about land boundaries,
+                    property information, and the importance
+                    of proper land documentation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         WHY IT MATTERS
+    ========================= -->
+
+    <section class="why" id="why">
+
+        <h2 class="section-title">
+            WHY MAPPING HOPE MATTERS
+        </h2>
+
+        <p class="section-subtitle">
+            Because accurate information can help save lives,
+            protect resources, and build stronger communities.
+        </p>
+
+        <div class="why-content">
+
+            <p>
+                Communities face various challenges, including
+                flooding, environmental degradation, unplanned
+                development, and limited access to reliable
+                land information. These challenges demonstrate
+                the importance of understanding the spaces
+                we live in.
+            </p>
+
+            <br>
+
+            <p>
+                Geodetic Engineering plays a significant role
+                in addressing these concerns by providing
+                accurate measurements, reliable spatial data,
+                and modern mapping solutions.
+            </p>
+
+            <br>
+
+            <p>
+                Through Mapping Hope, future geodetic engineers
+                can use their knowledge not only to measure
+                the world but also to make it a safer,
+                more sustainable, and better place to live.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GET INVOLVED
+    ========================= -->
+
+    <section class="cta" id="contact">
+
+        <h2>
+            BE PART OF THE CHANGE
+        </h2>
+
+        <p>
+            Every map begins with a point, and every meaningful
+            change begins with an action. Together, we can use
+            geospatial knowledge to create safer, stronger,
+            and more sustainable communities.
+        </p>
+
+        <a href="#initiatives" class="button">
+            Explore Our Initiatives
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <h3>MAPPING HOPE.</h3>
+
+        <p>
+            Empowering Communities Through Geospatial Technology
+        </p>
+
+        <div class="footer-line"></div>
+
+        <p>
+            A Geodetic Engineering Advocacy Initiative
+        </p>
+
+        <p>
+            Measure. Map. Empower.
+        </p>
+
+        <br>
+
+        <p>
+            &copy; 2026 Mapping Hope. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
+```
